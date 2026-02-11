@@ -1,0 +1,42 @@
+# High-Throughput Fan-Out Engine Configuration
+# Tuned for streaming 100GB+ files with -Xmx512m
+
+input:
+  path: "data/sample.csv"
+  queueCapacity: 10000
+
+orchestrator:
+  virtualThreads: true
+  maxConcurrentSinks: 4
+
+metrics:
+  reportIntervalSeconds: 5
+
+retry:
+  maxAttempts: 3
+  initialBackoffMs: 100
+  maxBackoffMs: 5000
+  backoffMultiplier: 2.0
+
+# Per-sink: only enabled sinks are registered (extensible without changing orchestrator)
+sinks:
+  restApi:
+    enabled: true
+    rateLimitPerSecond: 500
+    simulatedLatencyMs: 2
+  grpc:
+    enabled: true
+    rateLimitPerSecond: 1000
+    simulatedLatencyMs: 1
+  messageQueue:
+    enabled: true
+    rateLimitPerSecond: 2000
+    simulatedLatencyMs: 1
+  wideColumnDb:
+    enabled: true
+    rateLimitPerSecond: 3000
+    simulatedLatencyMs: 0
+
+dlq:
+  enabled: true
+  maxSize: 100000

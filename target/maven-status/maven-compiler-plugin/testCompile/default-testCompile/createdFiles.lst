@@ -1,0 +1,5 @@
+com\zeotap\fanout\orchestrator\OrchestratorIntegrationTest.class
+com\zeotap\fanout\transformer\ProtobufTransformerTest.class
+com\zeotap\fanout\transformer\AvroLikeMapTransformerTest.class
+com\zeotap\fanout\transformer\JsonTransformerTest.class
+com\zeotap\fanout\transformer\TransformerFactoryTest.class
